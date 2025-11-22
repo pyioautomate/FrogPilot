@@ -1,6 +1,7 @@
 #include "frogpilot/ui/qt/offroad/data_settings.h"
 #include "frogpilot/ui/qt/offroad/device_settings.h"
 #include "frogpilot/ui/qt/offroad/frogpilot_settings.h"
+#include "frogpilot/ui/qt/offroad/josh_settings.h"
 #include "frogpilot/ui/qt/offroad/lateral_settings.h"
 #include "frogpilot/ui/qt/offroad/longitudinal_settings.h"
 #include "frogpilot/ui/qt/offroad/maps_settings.h"
@@ -65,6 +66,7 @@ bool nnffLogFileExists(const QString &carFingerprint) {
 void FrogPilotSettingsWindow::createPanelButtons(FrogPilotListWidget *list) {
   FrogPilotDataPanel *frogpilotDataPanel = new FrogPilotDataPanel(this);
   FrogPilotDevicePanel *frogpilotDevicePanel = new FrogPilotDevicePanel(this);
+  FrogPilotJoshPanel *frogpilotJoshPanel = new FrogPilotJoshPanel(this);
   FrogPilotLateralPanel *frogpilotLateralPanel = new FrogPilotLateralPanel(this);
   FrogPilotLongitudinalPanel *frogpilotLongitudinalPanel = new FrogPilotLongitudinalPanel(this);
   FrogPilotMapsPanel *frogpilotMapsPanel = new FrogPilotMapsPanel(this);
@@ -82,7 +84,8 @@ void FrogPilotSettingsWindow::createPanelButtons(FrogPilotListWidget *list) {
     {{tr("MAP DATA"), frogpilotMapsPanel}, {tr("NAVIGATION"), frogpilotNavigationPanel}},
     {{tr("DATA"), frogpilotDataPanel}, {tr("DEVICE CONTROLS"), frogpilotDevicePanel}, {tr("UTILITIES"), new FrogPilotUtilitiesPanel(this)}},
     {{tr("APPEARANCE"), frogpilotVisualsPanel}, {tr("THEME"), frogpilotThemesPanel}},
-    {{tr("VEHICLE SETTINGS"), frogpilotVehiclesPanel}, {tr("WHEEL CONTROLS"), frogpilotWheelPanel}}
+    {{tr("VEHICLE SETTINGS"), frogpilotVehiclesPanel}, {tr("WHEEL CONTROLS"), frogpilotWheelPanel}},
+    {{tr("JOSH SETTINGS"), frogpilotJoshPanel}}
   };
 
   std::vector<std::tuple<QString, QString, QString>> panelInfo = {
@@ -91,7 +94,8 @@ void FrogPilotSettingsWindow::createPanelButtons(FrogPilotListWidget *list) {
     {tr("Navigation"), tr("<b>Download map data for the \"Speed Limit Controller\" and configure \"Navigate on openpilot\" (NOO).</b>"), "../../frogpilot/assets/toggle_icons/icon_map.png"},
     {tr("System Settings"), tr("<b>Manage backups, device settings, screen options, storage, and tools to keep FrogPilot running smoothly.</b>"), "../../frogpilot/assets/toggle_icons/icon_system.png"},
     {tr("Theme and Appearance"), tr("<b>Customize the look of the driving screen and interface, including themes!</b>"), "../../frogpilot/assets/toggle_icons/icon_display.png"},
-    {tr("Vehicle Settings"), tr("<b>Configure car-specific options and steering wheel button mappings.</b>"), "../../frogpilot/assets/toggle_icons/icon_vehicle.png"}
+    {tr("Vehicle Settings"), tr("<b>Configure car-specific options and steering wheel button mappings.</b>"), "../../frogpilot/assets/toggle_icons/icon_vehicle.png"},
+    {tr("Josh Settings"), tr("<b>Custom settings for Josh.</b>"), "../../frogpilot/assets/toggle_icons/icon_frog.png"}
   };
 
   for (size_t i = 0; i < panelInfo.size(); ++i) {
@@ -122,6 +126,7 @@ void FrogPilotSettingsWindow::createPanelButtons(FrogPilotListWidget *list) {
     if (title == tr("System Settings")) systemPanelButtons = panelButton;
     if (title == tr("Theme and Appearance")) themePanelButtons = panelButton;
     if (title == tr("Vehicle Settings")) vehiclePanelButtons = panelButton;
+    if (title == tr("Josh Settings")) joshPanelButtons = panelButton;
 
     if (forceOpenDescriptions) {
       panelButton->showDescription();
@@ -242,6 +247,7 @@ void FrogPilotSettingsWindow::showEvent(QShowEvent *event) {
     systemPanelButtons->showDescription();
     themePanelButtons->showDescription();
     vehiclePanelButtons->showDescription();
+    joshPanelButtons->showDescription();
 
     if (!alertShown) {
       ConfirmationDialog::alert(tr("All toggle descriptions are currently expanded. You can tap a toggle's name to open or close its description at any time!"), this);
@@ -264,6 +270,7 @@ void FrogPilotSettingsWindow::closePanel() {
     systemPanelButtons->showDescription();
     themePanelButtons->showDescription();
     vehiclePanelButtons->showDescription();
+    joshPanelButtons->showDescription();
   }
 
   mainLayout->setCurrentWidget(frogpilotPanel);
